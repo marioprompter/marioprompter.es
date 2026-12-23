@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Edificio from '../components/Edificio.astro';
+import { getCollection } from 'astro:content';
+import { descripcion } from '../marca';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+// Se muestran solo mientras no haya ningún artículo publicado.
+const proximos = [
+  'El agente que casi acierta',
+  'El modelo que acierta más y no se explica',
+  'La paradoja de Jevons',
+];
+---
+
+<BaseLayout description={descripcion}>
+  <Edificio>
+    <h1>La IA, por dentro.</h1>
+  </Edificio>
+
+  <section>
+    <h2>{posts.length > 0 ? 'Últimos artículos' : 'Próximos artículos'}</h2>
+    <ul>
+      {
+        posts.length > 0
+          ? posts.map((post) => (
+              <li>
+                <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+              </li>
+            ))
+          : proximos.map((titulo) => <li>{titulo}</li>)
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sobre mí</h2>
+    <p>
+      Construyo agentes de IA y modelos de machine learning, y cuento cómo funcionan por dentro.
+    </p>
+  </section>
+
+  <small slot="pie">El dibujo simplifica cómo funciona un modelo de lenguaje.</small>
+</BaseLayout>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 1fr min(62%, 680px);
+    gap: 14px 40px;
+    padding-top: clamp(56px, 9vw, 112px);
+  }
+
+  h2 {
+    padding-top: 0.35em;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li,
+  p {
+    font-size: clamp(23px, 2.6vw, 32px);
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+  }
+
+  li + li {
+    margin-top: 0.62em;
+  }
+
+  @media (max-width: 760px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    h2 {
+      padding-top: 0;
+    }
+  }
+</style>

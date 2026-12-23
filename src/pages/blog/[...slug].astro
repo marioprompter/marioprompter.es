@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="texto">
+    <p class="meta">
+      {post.data.pubDate.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}
+    </p>
+    <h1>{post.data.title}</h1>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .meta {
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .prose :global(h2) {
+    margin-top: 2.5rem;
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  .prose :global(:is(p, ul, ol, pre, blockquote)) {
+    margin-top: 1rem;
+    font-size: 20px;
+    line-height: 1.55;
+  }
+
+  .prose :global(pre) {
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 16px;
+  }
+
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+</style>

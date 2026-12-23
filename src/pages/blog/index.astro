@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const pillarLabel: Record<string, string> = {
+  ia: 'IA',
+  'ml-coding-fairness': 'ML / Coding / Fairness',
+  storytelling: 'Storytelling',
+  dilema: 'Dilema',
+};
+---
+
+<BaseLayout title="Blog" description="Artículos sobre cómo funciona la IA por dentro, agentes y machine learning en banca.">
+  <div class="texto">
+    <h1>Blog</h1>
+
+    {posts.length === 0 && <p class="muted">Aún no hay artículos publicados.</p>}
+
+    <ul class="posts">
+      {posts.map((post) => (
+        <li>
+          <span class="pillar">{pillarLabel[post.data.pillar]}</span>
+          <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          <p>{post.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .posts {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 2rem;
+  }
+
+  .pillar {
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .posts a {
+    display: block;
+    font-size: 26px;
+    line-height: 1.25;
+  }
+
+  .posts p {
+    margin-top: 0.35rem;
+    font-size: 18px;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { perfiles } from '../marca';
+---
+
+<BaseLayout title="Contacto" description="Dónde encontrar a marioprompter: X, GitHub, Substack e Instagram.">
+  <div class="texto">
+    <h1>Contacto</h1>
+    <p>Me encuentras aquí:</p>
+    <ul>
+      {
+        perfiles.map(({ nombre, url }) => (
+          <li>
+            <a href={url} rel="me">
+              {nombre}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: clamp(23px, 2.6vw, 32px);
+  }
+</style>

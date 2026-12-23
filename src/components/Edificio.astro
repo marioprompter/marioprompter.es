@@ -1,0 +1,115 @@
+---
+// Portada: titular (slot), edificio animado, frase del paso actual y botón.
+---
+
+<div class="portada">
+  <slot />
+  <div class="dibujo">
+    <canvas
+      id="edificio"
+      role="img"
+      aria-label="Un edificio de tres plantas visto por dentro. Una persona hace una pregunta desde la azotea. Abajo la cortan en trozos, una araña los relaciona y tres personajes proponen la palabra siguiente."
+    ></canvas>
+  </div>
+  <div class="paso">
+    <p id="edificio-pie" aria-live="polite">Le preguntas algo.</p>
+    <button id="edificio-otra" type="button">Otra pregunta</button>
+  </div>
+</div>
+
+<script>
+  import '../scripts/edificio.js';
+</script>
+
+<style>
+  .portada {
+    display: grid;
+    grid-template: 'titular dibujo' 1fr 'paso dibujo' auto / 1fr min(46%, calc((100svh - 130px) * 0.645));
+    column-gap: 40px;
+    height: calc(100svh - 110px);
+    min-height: 560px;
+    max-height: 900px;
+    padding-bottom: 36px;
+  }
+
+  .portada :global(h1) {
+    grid-area: titular;
+    font-size: clamp(46px, 6.6vw, 92px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    padding-top: 9vh;
+  }
+
+  .dibujo {
+    grid-area: dibujo;
+    position: relative;
+    height: 100%;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .paso {
+    grid-area: paso;
+    padding-bottom: 6px;
+  }
+
+  .paso p {
+    display: flex;
+    align-items: flex-end;
+    min-height: 2.6em;
+    max-width: 19em;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  button {
+    min-height: 48px;
+    margin-top: 20px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--fg);
+    color: var(--bg);
+    font: inherit;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--accent);
+    color: var(--fg);
+  }
+
+  @media (max-width: 760px) {
+    .portada {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      max-height: none;
+      padding-bottom: 0;
+    }
+
+    .portada :global(h1) {
+      padding-top: 14px;
+      font-size: clamp(46px, 14vw, 76px);
+    }
+
+    .dibujo {
+      width: min(100%, 480px);
+      height: auto;
+      aspect-ratio: 0.645;
+      margin: 20px auto 0;
+    }
+
+    .paso {
+      padding-top: 18px;
+    }
+  }
+</style>
