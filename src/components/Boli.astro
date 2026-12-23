@@ -1,0 +1,252 @@
+---
+// Portada: titular (slot), respuesta de la IA corregida a boli, frase del paso actual y botón.
+---
+
+<div class="portada">
+  <slot />
+  <p id="boli-leer" class="oculto"></p>
+  <div id="boli-hoja" class="hoja" aria-hidden="true">
+    <p id="boli-pregunta" class="pregunta"></p>
+    <p id="boli-a" class="nota a"></p>
+    <p id="boli-respuesta" class="respuesta"></p>
+    <div class="debajo">
+      <p id="boli-b" class="nota b"></p>
+      <p id="boli-v" class="nota v"></p>
+    </div>
+    <svg id="boli-svg"></svg>
+  </div>
+  <div class="paso">
+    <p id="boli-pie" aria-live="polite">Le preguntas algo.</p>
+    <button id="boli-otra" type="button">Otra pregunta</button>
+  </div>
+</div>
+
+<script>
+  import '../scripts/boli.js';
+</script>
+
+<style is:global>
+  @font-face {
+    font-family: Boli;
+    src: url('../assets/boli.woff2') format('woff2');
+    font-display: swap;
+  }
+
+  .hoja {
+    --letra: clamp(33px, 4.1vw, 50px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hoja p {
+    margin: 0;
+  }
+
+  .hoja svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .hoja path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+  }
+
+  .hoja .pregunta {
+    align-self: flex-end;
+    max-width: 88%;
+    padding: 10px 22px;
+    border-radius: 26px;
+    background: #eceef4;
+    font-size: clamp(19px, 2vw, 24px);
+    line-height: 1.3;
+  }
+
+  .hoja .nota {
+    width: fit-content;
+    font: 400 calc(var(--letra) * 1.14) / 0.82 Boli, cursive;
+    letter-spacing: -0.045em;
+    word-spacing: -0.06em;
+    -webkit-text-stroke: 0.6px currentColor;
+    color: #1f3fd0;
+  }
+
+  .hoja .linea {
+    display: block;
+    width: fit-content;
+    white-space: nowrap;
+    visibility: hidden;
+  }
+
+  .hoja .a {
+    min-height: calc(var(--letra) * 1.9);
+    margin: 8px 0 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transform: rotate(-2deg);
+    transform-origin: left bottom;
+  }
+
+  .hoja .respuesta {
+    font-weight: 500;
+    font-size: var(--letra);
+    line-height: 1.36;
+    letter-spacing: -0.012em;
+  }
+
+  .hoja .marca {
+    position: relative;
+    display: inline-block;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .hoja .palabra {
+    white-space: pre-wrap;
+    visibility: hidden;
+  }
+
+  .hoja .hueco {
+    margin-right: 0.2em;
+  }
+
+  .hoja .opcion {
+    position: absolute;
+    left: 0;
+    color: #8b90a8;
+    transition: opacity 0.3s;
+  }
+
+  .hoja .sube {
+    bottom: 100%;
+  }
+
+  .hoja .baja {
+    top: 100%;
+  }
+
+  .hoja .fuera {
+    opacity: 0;
+  }
+
+  .hoja .ve {
+    visibility: visible;
+  }
+
+  .hoja .debajo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 28px 30px;
+    margin-top: 42px;
+    padding-bottom: 14px;
+  }
+
+  .hoja .b {
+    transform: rotate(-2deg);
+    transform-origin: left top;
+  }
+
+  .hoja .v {
+    margin: 0 30px 0 auto;
+    font-size: calc(var(--letra) * 1.62);
+    color: #d8232a;
+    transform: rotate(-4deg);
+  }
+</style>
+
+<style>
+  .oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .portada {
+    position: relative;
+    display: grid;
+    grid-template: 'titular hoja' 1fr 'paso hoja' auto / minmax(0, 0.72fr) minmax(0, 1fr);
+    column-gap: clamp(32px, 5vw, 72px);
+    min-height: min(calc(100svh - 130px), 720px);
+    padding-block: 5vh 36px;
+  }
+
+  .portada :global(h1) {
+    grid-area: titular;
+    font-size: clamp(44px, 4.9vw, 60px);
+    text-wrap: wrap;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .hoja {
+    grid-area: hoja;
+    align-self: center;
+  }
+
+  .paso {
+    grid-area: paso;
+  }
+
+  .paso p {
+    display: flex;
+    align-items: flex-end;
+    min-height: 2.6em;
+    max-width: 19em;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  button {
+    min-height: 48px;
+    margin-top: 20px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--fg);
+    color: var(--bg);
+    font: inherit;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    button:hover {
+      background: #1f3fd0;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .portada {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding-block: 14px 0;
+    }
+
+    .portada :global(h1) {
+      font-size: clamp(40px, 12.4vw, 68px);
+    }
+
+    .hoja {
+      align-self: stretch;
+      margin-top: 14px;
+    }
+
+    .paso {
+      padding-top: 18px;
+    }
+  }
+</style>

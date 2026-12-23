@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Edificio from '../components/Edificio.astro';
+import Boli from '../components/Boli.astro';
 import { getCollection } from 'astro:content';
 import { descripcion } from '../marca';
 
@@ -17,9 +17,9 @@ const proximos = [
 ---
 
 <BaseLayout description={descripcion}>
-  <Edificio>
-    <h1>La IA, por dentro.</h1>
-  </Edificio>
+  <Boli>
+    <h1>Me mola la&nbsp;IA.<br />Por eso no&nbsp;me&nbsp;fío.</h1>
+  </Boli>
 
   <section>
     <h2>{posts.length > 0 ? 'Últimos artículos' : 'Próximos artículos'}</h2>
@@ -43,7 +43,7 @@ const proximos = [
     </p>
   </section>
 
-  <small slot="pie">El dibujo simplifica cómo funciona un modelo de lenguaje.</small>
+  <small slot="pie">Las respuestas de la IA son inventadas. Las correcciones, también.</small>
 </BaseLayout>
 
 <style>

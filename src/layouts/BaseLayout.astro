@@ -6,12 +6,14 @@ interface Props {
   title?: string;
   description: string;
   indexar?: boolean;
+  imagen?: string;
+  imagenAlt?: string;
 }
 
-const { title, description, indexar = true } = Astro.props;
+const { title, description, indexar = true, imagen: propia, imagenAlt } = Astro.props;
 const pageTitle = title ? `${title} · ${siteTitle}` : siteTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const imagen = new URL('/og.png', Astro.site);
+const imagen = new URL(propia ?? '/og.png', Astro.site);
 const datos = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -41,8 +43,8 @@ const datos = {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imagen} />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="La IA, por dentro. Un edificio ilustrado responde a una pregunta palabra a palabra." />
+    <meta property="og:image:height" content={propia ? '675' : '630'} />
+    <meta property="og:image:alt" content={propia ? (imagenAlt ?? '') : 'Me mola la IA. Por eso no me fío. Una respuesta de una IA, corregida a boli.'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@marioprompter" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(datos)} />
