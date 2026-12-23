@@ -852,7 +852,7 @@ const dibuja = () => {
   globo(
     g.p,
     176 + (Math.max(...g.p.split('\n').map((l) => x.measureText(l).width)) + 40) / 2,
-    RO0 - (dos ? 276 : 264),
+    RO0 - (dos ? 256 : 264),
     150,
     RO0 - 206,
     sua(T0 / 0.35),
